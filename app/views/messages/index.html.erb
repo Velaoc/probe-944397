@@ -1,0 +1,36 @@
+<% title "Guestbook" %>
+<% identity = Rails.configuration.x.foundation %>
+
+<section class="md-section" aria-labelledby="guestbook-title">
+  <div class="md-section__inner">
+    <p class="md-section__eyebrow"><%= identity[:application_name] %></p>
+    <h1 id="guestbook-title" class="md-section__heading">Sign the guestbook</h1>
+    <p class="md-section__lead">Leave a short note for everyone who visits. It shows up at the top of the wall.</p>
+
+    <%= form_with model: @message, class: "md-card md-card--filled md-guestbook__form" do |form| %>
+      <%= md_text_field(form, :name, label: "Your name", hint: "How you want to appear on the wall.") %>
+      <%= form.label :body, "Your message", class: "md-field__label" %>
+      <%= form.text_area :body, rows: 4, class: "md-field__input",
+            aria: { invalid: @message.errors[:body].any?, describedby: (@message.errors[:body].any? ? "message_body_error" : nil) } %>
+      <% if @message.errors[:body].any? %>
+        <p class="md-field__support" id="message_body_error"><%= @message.errors.full_messages_for(:body).to_sentence %></p>
+      <% end %>
+      <div class="md-actions">
+        <%= form.submit "Post to the wall", class: "md-button md-button--filled", data: { disable_with: "Posting…" } %>
+      </div>
+    <% end %>
+
+    <h2 id="wall-title" class="md-section__subheading">The wall</h2>
+    <ol class="md-guestbook__wall" aria-labelledby="wall-title">
+      <% @messages.each do |message| %>
+        <li class="md-card md-card--outlined md-guestbook__entry" data-message-id="<%= message.id %>">
+          <div class="md-guestbook__entry-head">
+            <strong><%= message.name %></strong>
+            <time datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%B %e, %Y") %></time>
+          </div>
+          <p><%= message.body %></p>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>

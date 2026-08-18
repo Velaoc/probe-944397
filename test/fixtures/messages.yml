@@ -1,0 +1,19 @@
+# Starter guestbook messages. created_at drives the newest-first order on
+# the wall; the fixture timestamps spread across time so ordering is stable.
+ada:
+  name: Ada
+  body: What a lovely place to stop by. Wishing everyone who visits a wonderful day!
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+
+grace:
+  name: Grace
+  body: Dropping a note from the road — this guestbook is a delight.
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+alan:
+  name: Alan
+  body: First to sign the new guestbook. The wall looks great!
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
