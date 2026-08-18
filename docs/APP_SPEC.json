@@ -1,0 +1,29 @@
+{
+  "name": "probe-944397",
+  "purpose": "A one-page guestbook where visitors type a short message and see the wall of all messages, newest first.",
+  "actors": [
+    "visitor"
+  ],
+  "entities": [
+    {
+      "name": "Message",
+      "relationships": [
+        "belongs to visitor",
+        "has body text and posted-at timestamp"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Post a message",
+      "description": "Visitor types a short message (name + body) and submits it; it appears at the top of the wall."
+    },
+    {
+      "name": "Read the wall",
+      "description": "Visitor sees all messages, newest first, on the single page."
+    }
+  ],
+  "modules": [],
+  "integrations": null,
+  "seed_demo": "A few starter messages so the wall looks alive on first load."
+}
